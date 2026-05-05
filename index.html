@@ -3,57 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Launching Soon</title>
+    <title>KOD. Brand | Coming Soon</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        :root {
+            --brand-lime: #b4d333;
+            --brand-purple: #432b7d;
+            --brand-purple-light: #9333ea;
+        }
+
         body {
-            background: radial-gradient(circle at top left, #1e293b, #0f172a, #020617);
+            background-color: #050505;
+            background-image: 
+                radial-gradient(circle at 10% 50%, rgba(180, 211, 51, 0.1), transparent 30%),
+                radial-gradient(circle at 90% 50%, rgba(147, 51, 234, 0.1), transparent 30%);
+            color: white;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            color: white;
             margin: 0;
-            overflow: hidden;
+            padding: 20px;
+            overflow-x: hidden;
         }
 
-        .glow {
-            position: absolute;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
-            border-radius: 50%;
-            top: -10%;
-            right: -10%;
-            filter: blur(60px);
-            animation: float 12s infinite alternate;
-        }
-
-        @keyframes float {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(-50px, 100px); }
-        }
-
-        .glass {
+        .glass-card {
             background: rgba(255, 255, 255, 0.02);
             backdrop-filter: blur(25px);
             -webkit-backdrop-filter: blur(25px);
-            border: 1px solid rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 40px;
-            padding: 60px 40px;
-            text-align: center;
-            max-width: 550px;
-            width: 90%;
-            box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.8);
-            position: relative;
-            z-index: 10;
+            box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.8);
         }
 
-        /* Shimmer Effect for the large heading */
+        .input-pill {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-gradient {
+            background: linear-gradient(90deg, var(--brand-lime), var(--brand-purple-light));
+            transition: all 0.3s ease;
+        }
+
+        .btn-gradient:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(180, 211, 51, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .icon-box {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.1);
+            font-size: 18px;
+            transition: all 0.3s ease;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .icon-box:hover {
+            color: var(--brand-lime);
+            border-color: var(--brand-lime);
+            transform: translateY(-3px);
+        }
+
         .shimmer {
-            background: linear-gradient(90deg, #ffffff 0%, #94a3b8 50%, #ffffff 100%);
+            background: linear-gradient(90deg, #fff, #999, #fff);
             background-size: 200% auto;
             -webkit-background-clip: text;
             background-clip: text;
@@ -64,41 +98,137 @@
         @keyframes shine {
             to { background-position: 200% center; }
         }
+
+        @media (max-height: 800px) {
+            .container-main { transform: scale(0.9); }
+        }
     </style>
 </head>
 <body>
 
-    <div class="glow"></div>
-
-    <div class="glass animate-in fade-in zoom-in duration-1000">
+    <div class="container-main max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         
-        <!-- Larger, Bolder Heading -->
-        <h1 class="shimmer text-6xl md:text-7xl font-extrabold mb-6 tracking-tighter leading-none">
-            COMING <br> SOON
-        </h1>
-        
-        <p class="text-gray-400 text-lg mb-12 max-w-sm mx-auto leading-relaxed font-light">
-            We are currently refining our digital presence. Something remarkable is just around the corner.
-        </p>
-
-        <!-- Refined Contact Area -->
-        <div class="border-t border-white/10 pt-10">
-            <p class="text-blue-400 text-xs font-bold uppercase tracking-[0.3em] mb-6">Inquiries</p>
-            
+        <!-- Left Column -->
+        <div class="lg:col-span-3 space-y-12 hidden lg:block">
             <div class="space-y-4">
-                <a href="mailto:kodbrandsolutions@gmail.com" class="block text-xl font-medium text-white hover:text-blue-400 transition-all duration-300">
-                    kodbrandsolutions@gmail.com
-                </a>
-                <a href="tel:+919678007291" class="block text-gray-400 hover:text-white transition-all duration-300 tracking-wide">
-                    +91 967 800 7291
-                </a>
+                <div class="text-[#b4d333] text-3xl"><i class="fa-regular fa-user"></i></div>
+                <h3 class="font-bold text-lg">Who We Are</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">A creative digital studio passionate about building brands that stand out and make an impact.</p>
+            </div>
+            <div class="space-y-4">
+                <div class="text-[#b4d333] text-3xl"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <h3 class="font-bold text-lg">What We Do</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">We blend creativity, technology and strategy to create powerful digital experiences.</p>
             </div>
         </div>
 
-        <p class="mt-12 text-[10px] text-gray-600 uppercase tracking-[0.5em] font-bold">
-            © 2026 EST.
-        </p>
+        <!-- Center Main Card -->
+        <div class="lg:col-span-6 glass-card p-8 md:p-12 relative overflow-hidden">
+            <div class="text-right absolute top-8 right-8">
+                <button class="text-[10px] tracking-widest uppercase border border-white/20 rounded-full px-4 py-2 hover:bg-white/10 transition">
+                    <i class="fa-regular fa-bell mr-2"></i> Stay Updated
+                </button>
+            </div>
+
+            <div class="text-center space-y-8 mt-6">
+                <div class="flex justify-center">
+                    <img src="logo2.png" alt="KOD Brand" class="h-24 md:h-28 object-contain">
+                </div>
+
+                <h1 class="shimmer text-5xl md:text-7xl font-extrabold italic uppercase tracking-tighter leading-none">
+                    COMING SOON
+                </h1>
+
+                <p class="text-gray-400 max-w-md mx-auto text-sm md:text-base">
+                    We're crafting something exceptional that will <span class="text-[#b4d333] font-semibold">elevate your brand</span> to new heights.
+                </p>
+
+               
+
+                <!-- Services Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-8">
+                    <div class="service-card p-4 rounded-2xl text-left space-y-3">
+                        <i class="fa-solid fa-rocket text-[#b4d333]"></i>
+                        <h4 class="text-[11px] font-bold text-[#b4d333]">Strategic Thinking</h4>
+                        <p class="text-[9px] text-gray-500">Strategy-driven branding that creates real impact.</p>
+                    </div>
+                    <div class="service-card p-4 rounded-2xl text-left space-y-3">
+                        <i class="fa-solid fa-pen-nib text-purple-400"></i>
+                        <h4 class="text-[11px] font-bold text-purple-400">Creative Design</h4>
+                        <p class="text-[9px] text-gray-500">Unique, modern and visually stunning designs.</p>
+                    </div>
+                    <div class="service-card p-4 rounded-2xl text-left space-y-3">
+                        <i class="fa-solid fa-code text-yellow-400"></i>
+                        <h4 class="text-[11px] font-bold text-yellow-400">Web Development</h4>
+                        <p class="text-[9px] text-gray-500">Fast, responsive and future-ready websites.</p>
+                    </div>
+                    <div class="service-card p-4 rounded-2xl text-left space-y-3">
+                        <i class="fa-solid fa-bullseye text-pink-400"></i>
+                        <h4 class="text-[11px] font-bold text-pink-400">Digital Growth</h4>
+                        <p class="text-[9px] text-gray-500">Solutions that help brands grow and scale.</p>
+                    </div>
+                </div>
+
+                <!-- Footer Stats -->
+                <div class="pt-8 border-t border-white/5 space-y-6">
+                    <div class="flex items-center justify-center space-x-4">
+                        <div class="h-[1px] w-12 bg-white/10"></div>
+                        <span class="text-[10px] tracking-[0.3em] uppercase text-gray-500">Let's Connect</span>
+                        <div class="h-[1px] w-12 bg-white/10"></div>
+                    </div>
+                    
+                    <div class="flex justify-center space-x-4">
+                        <a href="https://www.instagram.com/kodbrand.solutions/" class="icon-box"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com" class="icon-box"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://wa.me/919678007291" class="icon-box"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="mailto:kodbrandsolutions@gmail.com" class="icon-box"><i class="fa-regular fa-envelope"></i></a>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-6 pt-4 text-[10px] text-gray-500 tracking-wider">
+                        <div class="flex items-center"><i class="fa-regular fa-envelope text-[#b4d333] mr-2"></i> kodbrandsolutions@gmail.com</div>
+                        <div class="flex items-center"><i class="fa-solid fa-phone text-[#b4d333] mr-2"></i> +91 967 800 7291</div>
+                        <div class="flex items-center"><i class="fa-regular fa-calendar text-[#b4d333] mr-2"></i> EST. 2026</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="lg:col-span-3 space-y-12 text-right hidden lg:block">
+            <div class="space-y-4">
+                <div class="text-purple-500 text-3xl"><i class="fa-regular fa-star"></i></div>
+                <h3 class="font-bold text-lg">Our Promise</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Quality, innovation and dedication — everything we do is focused on your success.</p>
+            </div>
+            <div class="space-y-4">
+                <div class="text-purple-500 text-3xl"><i class="fa-solid fa-paper-plane"></i></div>
+                <h3 class="font-bold text-lg">Big Things Ahead</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">We're putting the final touches on something remarkable. Stay tuned!</p>
+            </div>
+        </div>
+
     </div>
 
+    <script>
+        function handleNotify() {
+            const userEmail = document.getElementById('emailInput').value;
+            const myEmail = "kodbrandsolutions@gmail.com";
+            
+            if (!userEmail || !userEmail.includes("@")) {
+                alert("Please enter a valid email address so we can reach you!");
+                return;
+            }
+
+            // Creating the email content
+            const subject = encodeURIComponent("Launch Notification Request: KOD Brand");
+            const body = encodeURIComponent("Hello KOD Brand Team,\n\nPlease add me to your launch notification list. My contact email is: " + userEmail);
+            
+            // This triggers the user's email app to send a message to you
+            window.location.href = `mailto:${myEmail}?subject=${subject}&body=${body}`;
+            
+            // Clear the input after sending
+            document.getElementById('emailInput').value = "";
+        }
+    </script>
 </body>
 </html>
